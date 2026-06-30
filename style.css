@@ -1,0 +1,224 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+.container {
+  text-align: center;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2.8rem;
+  letter-spacing: 4px;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #e94560, #0f3460, #53d8fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 0.8rem 2rem;
+  min-width: 90px;
+  font-size: 2rem;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.score.active {
+  transform: scale(1.08);
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 0 16px rgba(83, 216, 251, 0.3);
+}
+
+.score-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+}
+
+.score-label {
+  font-size: 0.85rem;
+  font-weight: normal;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+/* Status */
+.status {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  opacity: 0.9;
+  min-height: 1.8rem;
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-template-rows: repeat(3, 120px);
+  gap: 12px;
+  margin: 0 auto 2rem;
+  width: fit-content;
+}
+
+.cell {
+  width: 120px;
+  height: 120px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.cell:hover:not(.taken) {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.04);
+  box-shadow: 0 4px 20px rgba(83, 216, 251, 0.2);
+}
+
+.cell img {
+  width: 72px;
+  height: 72px;
+  animation: pop 0.2s ease;
+}
+
+.cell.winner {
+  background: rgba(83, 216, 251, 0.2);
+  border-color: #53d8fb;
+  box-shadow: 0 0 20px rgba(83, 216, 251, 0.4);
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  80%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+button {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.5px;
+}
+
+#restart-btn {
+  background: linear-gradient(135deg, #e94560, #c62a47);
+  color: #fff;
+}
+
+#reset-score-btn {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Overlay */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.25s ease;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.result-card {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 3rem 4rem;
+  text-align: center;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.result-icon img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1rem;
+}
+
+.result-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+#play-again-btn {
+  background: linear-gradient(135deg, #53d8fb, #0f9cbf);
+  color: #fff;
+  padding: 0.85rem 2.5rem;
+  font-size: 1.1rem;
+}
